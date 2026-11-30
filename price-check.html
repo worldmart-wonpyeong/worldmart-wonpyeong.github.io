@@ -22,7 +22,14 @@
 </div>
 <script>
 (function(){
-const source=[];
+const all=Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[];
+const baseNames=["설원 백주 4.5L","설원 인삼송이주","혁명소주 42% 5L","고려촌 백주"];
+const source=all.filter(p=>baseNames.includes(p.name)).flatMap(p=>{
+ if(p.name==="설원 백주 4.5L")return [{...p,name:"설원 백주 4.5L · 42%",opts:[]},{...p,name:"설원 백주 4.5L · 38%",opts:[]}];
+ if(p.name==="고려촌 백주")return [{...p,name:"고량촌 백주 5L · 38%",zh:"高粱村酒",desc:"38% · 5L",opts:[]}];
+ if(p.name==="설원 인삼송이주")return [{...p,name:"설원 인삼송이주",desc:"대용량",opts:[]}];
+ return [{...p,opts:[]}];
+});
 const search=document.getElementById("search"), filter=document.getElementById("categoryFilter"), catalog=document.getElementById("catalog"), count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
 categories.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;filter.append(o);});
