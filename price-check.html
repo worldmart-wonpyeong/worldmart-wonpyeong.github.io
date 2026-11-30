@@ -27,14 +27,16 @@ const wanted=["설원 백주 4.5L","설원 인삼송이주","혁명소주 42% 5L
 const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
  if(p.name==="설원 백주 4.5L")return [{...p,name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",price:26000,opts:[]},{...p,name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",price:26000,opts:[]}];
  if(p.name==="고려촌 백주")return [{...p,name:"고려촌 백주 4.5L · 42%",zh:"高粱村酒",desc:"42% · 4.5L",price:20000,opts:[]},{...p,name:"고려촌 백주 5L · 38%",zh:"高丽村酒",desc:"38% · 5L",price:20000,opts:[]}];
- if(p.name==="홍보 레드와인")return [{...p,name:"홍보 레드와인 5L · 12%",desc:"12% · 5L",opts:[]}];
- if(p.name==="산후 북경 이과두주 4.5L")return [{...p,name:"산후 북경 이과두주 4.5L · 56%",desc:"56% · 4.5L",opts:[]}];
+ if(p.name==="홍보 레드와인")return [{...p,name:"홍보 레드와인 5L · 12%",desc:"12% · 5L",price:24000,opts:[]}];
+ if(p.name==="산후 북경 이과두주 4.5L")return [{...p,name:"산후 북경 이과두주 4.5L · 56%",desc:"56% · 4.5L",price:14500,opts:[]}];
  if(p.name==="우란산 이과두주 4.9L")return [{...p,name:"우란산 이과두주 5L · 45%",desc:"45% · 5L",price:33000,opts:[]},{...p,name:"우란산 이과두주 5L · 56%",desc:"56% · 5L",price:34000,opts:[]}];
  if(p.name==="노조양 38% 5L")return [{...p,price:18500,opts:[]}];
  if(p.name==="북특 고량원장 60% 5.3L")return [{...p,price:22000,opts:[]}];
  if(p.name==="뚱리주 (언배술) 42% 4.5L")return [{...p,price:18500,opts:[]}];
  if(p.name==="설원 인삼송이주")return [{...p,name:"설원 인삼송이주 4.5L",desc:"4.5L",price:25000,opts:[]}];
  if(p.name==="혁명소주 42% 5L")return [{...p,name:"혁명소주 4.5L",desc:"42% · 4.5L",price:17000,opts:[]}];
+ if(p.name==="산후 고량원장 38% 5L")return [{...p,price:14500,opts:[]}];
+ if(p.name==="산후 구기자주 38% 5L")return [{...p,price:19000,opts:[]}];
  return [{...p,opts:[]}];
 });
 source.push(
