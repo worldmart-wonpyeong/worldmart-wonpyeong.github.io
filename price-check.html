@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e5c4b">
+<meta name="description" content="월드마트 손님용 상품 가격 확인 페이지. 상품 앞면을 촬영하면 상품명, 용량, 판매가격을 확인할 수 있습니다.">
+<title>상품 가격 확인 · 월드마트</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f3;--surface:#fff;--ink:#16201d;--muted:#5d6a65;--line:#dde2de;--jade:#0e5c4b;--jadeSoft:#e3efea;--red:#c3321f;--gold:#b8862b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;padding:20px 16px 48px}.wrap{max-width:680px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}header a{color:var(--jade);font-weight:700;text-decoration:none}.brand{font-size:20px;font-weight:800}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.intro h1{font-size:26px;margin:0 0 4px}.intro p{color:var(--muted);margin:0}.notice{border-left:4px solid var(--jade);padding:10px 12px;background:var(--jadeSoft);border-radius:8px;font-size:14px;margin-top:14px}.scan-label{display:block;font-weight:700;margin-bottom:10px}.file-input{position:absolute;left:-9999px}.camera{display:block;width:100%;border:0;border-radius:12px;background:var(--jade);color:#fff;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:14px;cursor:pointer}.camera:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e0b25a;outline-offset:2px}.hint{font-size:13px;color:var(--muted);margin:8px 0 0}.preview{display:none;width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:#eef1ee;margin-top:14px}.status{min-height:24px;color:var(--muted);margin:12px 0 0}.progress{width:100%;height:8px;accent-color:var(--jade)}.result{display:none}.result h2{margin:0 0 12px;font-size:21px}.product-photo{width:112px;height:140px;border-radius:10px;background-image:url("img/grain-20.webp");background-size:500% 400%;background-position:75% 0%;background-repeat:no-repeat;background-color:#eef1ee}.product{display:flex;gap:16px;align-items:center}.details{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.details dt{color:var(--muted)}.details dd{margin:0;font-weight:700}.price{font-size:24px;color:var(--red)}.price-pending{font-size:18px;color:var(--muted)}.candidates{display:none}.candidates h2{font-size:19px;margin:0 0 4px}.candidate-note{color:var(--muted);font-size:14px;margin:0 0 12px}.candidate{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);text-align:left;font:inherit;cursor:pointer}.candidate .product-photo{width:70px;height:88px;flex:none}.candidate b{display:block}.candidate small{display:block;color:var(--muted);margin-top:3px}.secondary{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-weight:700;padding:10px 14px;cursor:pointer;margin-top:12px}.qr-card{display:flex;align-items:center;gap:16px}.qr-card img{width:136px;height:136px;image-rendering:pixelated}.qr-card h2{font-size:17px;margin:0 0 4px}.qr-card p{font-size:13px;color:var(--muted);margin:0 0 8px}.qr-actions{display:flex;gap:8px;flex-wrap:wrap}.qr-actions button,.qr-actions a{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:7px 10px;text-decoration:none;cursor:pointer}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}@media(max-width:430px){.qr-card{align-items:flex-start}.qr-card img{width:112px;height:112px}.product-photo{width:92px;height:116px}.card{padding:15px}}@media print{body{background:white;padding:0}.intro,.scan,.result,.candidates,footer,header{display:none!important}.qr-card{border:0;justify-content:center;min-height:95vh}.qr-card img{width:220px;height:220px}.qr-card h2{font-size:24px}.qr-card p{font-size:16px}.qr-actions{display:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="index.html">월드마트</a><a href="index.html">상품 목록</a></header>
+<section class="card intro"><h1>상품 가격 확인</h1><p>상품 앞면을 찍으면 이름과 용량, 가격을 알려드려요.</p><div class="notice">사진은 이 기기에서 글자만 읽습니다. 사진 자체는 홈페이지로 전송하지 않습니다. 첫 인식 때 글자 인식용 파일을 내려받을 수 있어요.</div></section>
+<section class="card scan">
+<label class="scan-label" for="photo">상품 앞면을 촬영하거나 사진을 선택하세요</label>
+<input class="file-input" id="photo" type="file" accept="image/*" capture="environment">
+<label class="camera" for="photo">📷 사진 촬영 / 선택</label>
+<p class="hint">포장 앞면의 상품명과 용량이 잘 보이도록 찍어주세요.</p>
+<img class="preview" id="preview" alt="선택한 상품 사진 미리보기">
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<progress class="progress" id="progress" max="100" value="0" hidden></progress>
+</section>
+<section class="card result" id="result" aria-live="polite">
+<h2>상품 정보</h2><div class="product"><div class="product-photo" role="img" aria-label="찰기장 상품 사진"></div><dl class="details"><dt>상품명</dt><dd id="resultName"></dd><dt>용량</dt><dd id="resultWeight"></dd><dt>판매가격</dt><dd id="resultPrice" class="price-pending"></dd></dl></div>
+<button class="secondary" id="again" type="button">다른 상품 확인</button>
+</section>
+<section class="card candidates" id="candidates"><h2>이 상품이 맞나요?</h2><p class="candidate-note">사진 글씨가 흐리거나 잘 읽히지 않아 상품 사진으로 확인해 주세요.</p><div id="candidateList"></div></section>
+<section class="card qr-card" id="qrCard"><img id="qr" alt="손님용 가격 확인 QR 코드"><div><h2>손님용 QR 코드</h2><p>이 코드를 인쇄해 매장에 두면 손님이 가격 확인 페이지로 바로 들어올 수 있어요.</p><div class="qr-actions"><a id="downloadQr" download="worldmart-price-check-qr.png">QR 저장</a><button id="printQr" type="button">인쇄</button></div></div></section>
+<footer>월드마트 중국식품 · 원평동</footer>
+</div>
+<script>
+const PRODUCTS=[{name:"찰기장",weight:"1kg",price:null,aliases:["찰기장","大黄米","黄米","大黄糯米"],image:"img/grain-20.webp",crop:[1080,0,360,450],imageSize:[1800,1800]}];
+const photoInput=document.getElementById("photo"), preview=document.getElementById("preview"), statusText=document.getElementById("status"), progress=document.getElementById("progress"), result=document.getElementById("result"), candidates=document.getElementById("candidates");
+let selectedFile=null;
+function normalize(s){return String(s||"").toLowerCase().replace(/[\s·,，.。:：;；()（）\[\]【】_-]/g,"");}
+function setStatus(s){statusText.textContent=s;}
+function showProduct(p){document.getElementById("resultName").textContent=p.name;document.getElementById("resultWeight").textContent=p.weight;const price=document.getElementById("resultPrice");if(p.price==null){price.textContent="가격 미정";price.className="price-pending";}else{price.textContent=Number(p.price).toLocaleString("ko-KR")+"원";price.className="price";}result.style.display="block";candidates.style.display="none";setStatus("");}
+function showCandidates(){result.style.display="none";candidates.style.display="block";const list=document.getElementById("candidateList");list.innerHTML="";PRODUCTS.forEach(function(p){const button=document.createElement("button");button.type="button";button.className="candidate";const pic=document.createElement("span");pic.className="product-photo";pic.setAttribute("role","img");pic.setAttribute("aria-label",p.name+" 상품 사진");const info=document.createElement("span");info.innerHTML="<b>"+p.name+"</b><small>"+p.weight+" · 사진으로 선택</small>";button.append(pic,info);button.addEventListener("click",function(){showProduct(p);});list.append(button);});}
+photoInput.addEventListener("change",function(){selectedFile=photoInput.files&&photoInput.files[0];result.style.display="none";candidates.style.display="none";if(!selectedFile)return;preview.src=URL.createObjectURL(selectedFile);preview.style.display="block";setStatus("사진을 읽을 준비가 됐어요.");recognize(selectedFile);});
+async function recognize(file){if(!window.Tesseract){setStatus("글자 인식에 연결하지 못했어요. 아래 상품 사진을 골라주세요.");showCandidates();return;}progress.hidden=false;progress.value=0;setStatus("상품 글자를 읽고 있어요. 처음에는 잠시 걸릴 수 있어요.");let worker;try{worker=await Tesseract.createWorker("kor+chi_sim+eng",1,{logger:function(m){if(m.status==="recognizing text")progress.value=Math.round((m.progress||0)*100);}});const out=await worker.recognize(file);const text=normalize(out.data.text);const hits=PRODUCTS.filter(function(p){return p.aliases.some(function(a){return text.includes(normalize(a));});});await worker.terminate();worker=null;progress.hidden=true;if(hits.length===1){showProduct(hits[0]);setStatus("상품을 확인했어요.");}else{setStatus("상품명을 확실하게 읽지 못했어요.");showCandidates();}}catch(e){if(worker)try{await worker.terminate();}catch(_){}progress.hidden=true;setStatus("글자를 읽지 못했어요. 상품 사진으로 골라주세요.");showCandidates();}}
+document.getElementById("again").addEventListener("click",function(){photoInput.value="";preview.removeAttribute("src");preview.style.display="none";result.style.display="none";candidates.style.display="none";setStatus("상품 앞면을 촬영하거나 사진을 선택하세요.");});
+try{const qr=qrcode(0,"M");qr.addData("https://worldmart-wonpyeong.github.io/price-check.html");qr.make();const url=qr.createDataURL(7,4);document.getElementById("qr").src=url;document.getElementById("downloadQr").href=url;}catch(e){document.getElementById("qr").alt="QR 코드를 불러오지 못했습니다";}
+document.getElementById("printQr").addEventListener("click",function(){window.print();});
+</script>
+</body>
+</html>
+
