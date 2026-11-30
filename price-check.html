@@ -9,8 +9,9 @@
 <style>
 :root{color-scheme:light;--bg:#f4f6f3;--surface:#fff;--ink:#17211d;--muted:#65716b;--line:#dce3de;--jade:#0e5c4b;--soft:#e5f0eb;--red:#b52e20}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;padding:16px 14px 44px}.wrap{max-width:1120px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}a{color:var(--jade);font-weight:700;text-decoration:none}.brand{font-size:20px}.hero,.toolbar,.category{background:var(--surface);border:1px solid var(--line);border-radius:16px}.hero{padding:20px;margin-bottom:12px}.hero h1{font-size:25px;margin:0 0 4px}.hero p{margin:0;color:var(--muted)}.note{margin-top:12px;border-radius:9px;background:var(--soft);padding:9px 12px;font-size:14px}.toolbar{padding:14px;margin-bottom:12px;position:sticky;top:0;z-index:2;box-shadow:0 3px 12px #15251c12}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls input,.controls select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.controls input{flex:1;min-width:190px}.controls select{min-width:145px}.controls button{font:inherit;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--jade);cursor:pointer}.count{font-size:13px;color:var(--muted);margin:9px 2px 0}.category{margin:12px 0;overflow:hidden}.category summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:800;font-size:17px;background:#fff}.category summary::-webkit-details-marker{display:none}.category summary:after{content:"⌄";float:right;color:var(--jade)}.category[open] summary:after{content:"⌃"}.category-body{padding:0 12px 12px}.group-title{font-size:14px;color:var(--jade);margin:12px 4px 8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;background:#fff}.thumb{display:block;width:100%;height:154px;border-radius:8px;background:#f0f2ef center/cover no-repeat;margin-bottom:8px}.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}.name{font-weight:800;line-height:1.35;overflow-wrap:anywhere}.zh{font-size:12px;color:var(--muted);margin-top:3px}.desc,.badge{font-size:12px;color:var(--muted);margin-top:4px}.badge{color:#a15e06;font-weight:700}.price{font-weight:800;color:var(--red);margin-top:7px}.empty{padding:30px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:13px;margin:20px 0}.qr-card{display:none}@media(max-width:520px){body{padding:10px 9px 34px}.hero{padding:16px}.hero h1{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.item{padding:8px}.thumb{height:130px}.toolbar{top:0}.controls select{flex:1}}@media print{body{background:white;padding:0}.toolbar,header,footer{display:none}.category{break-inside:avoid}.category:not([open]){display:block}.category:not([open]) .category-body{display:block}}
-</style>
+.qr-save{display:flex;align-items:center;gap:14px}.qr-save img{width:3cm;height:3cm;image-rendering:pixelated;border:6px solid #fff;box-shadow:0 0 0 1px var(--line);background:white}.qr-save h2{font-size:17px;margin:0 0 4px}.qr-save p{font-size:13px;color:var(--muted);margin:0 0 8px}.qr-download{display:inline-block;border-radius:9px;background:var(--jade);color:#fff;padding:9px 12px;font-size:14px;font-weight:800;text-decoration:none}@media print{.qr-save img{width:3cm;height:3cm;box-shadow:none}}</style>
 <script src="price-check-products.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -18,6 +19,7 @@
 <section class="hero"><h1>손님 상품 가격표</h1><p>상품을 검색하거나 아래 목록에서 사진으로 찾아보세요. 사진 촬영 없이 확인할 수 있어요.</p><div class="note">가격이 등록된 상품은 판매가를 표시합니다. 가격 확인이 필요한 상품은 ‘가격 미정’으로 표시됩니다.</div></section>
 <section class="toolbar" aria-label="상품 찾기"><div class="controls"><input id="search" type="search" placeholder="상품명·중국어로 검색" autocomplete="off"><select id="categoryFilter" aria-label="분류 선택"><option value="">모든 분류</option></select><button id="expandAll" type="button">모두 펼치기</button><button id="collapseAll" type="button">모두 접기</button></div><div class="count" id="count" aria-live="polite"></div></section>
 <main id="catalog"><div class="empty">상품 목록을 불러오는 중…</div></main>
+<section class="hero qr-save"><img id="railQr" alt="월드마트 상품 가격 확인 QR 코드"><div><h2>레일 부착용 QR 코드</h2><p>작게 인쇄할 수 있도록 3cm로 표시했어요. PNG 이미지로 바로 저장하세요.</p><a class="qr-download" id="downloadRailQr" download="worldmart-price-check-small-qr.png">QR 이미지 저장 (PNG)</a></div></section>
 <footer>월드마트 중국식품 · 원평동</footer>
 </div>
 <script>
@@ -94,6 +96,9 @@ document.getElementById("expandAll").addEventListener("click",()=>catalog.queryS
 document.getElementById("collapseAll").addEventListener("click",()=>catalog.querySelectorAll("details").forEach(d=>d.open=false));
 if(!source.length){document.querySelector(".toolbar").hidden=true;catalog.innerHTML='<div class="hero empty">상품을 준비 중입니다. 등록할 상품을 보내주시면 여기에 올릴게요.</div>';count.textContent="";}else render();
 })();
+</script>
+<script>
+(function(){try{const qr=qrcode(0,"M");qr.addData("https://worldmart-wonpyeong.github.io/price-check.html");qr.make();const data=qr.createDataURL(8,4);document.getElementById("railQr").src=data;document.getElementById("downloadRailQr").href=data;}catch(e){document.getElementById("railQr").alt="QR 코드를 불러오지 못했습니다";document.getElementById("downloadRailQr").textContent="QR 생성 실패 — 페이지를 새로고침해 주세요";}})();
 </script>
 </body>
 </html>
