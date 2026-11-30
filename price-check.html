@@ -32,6 +32,11 @@ const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
  if(p.name==="우란산 이과두주 4.9L")return [{...p,name:"우란산 이과두주 4.9L · 45%",desc:"45% · 4.9L",opts:[]}];
  return [{...p,opts:[]}];
 });
+source.push(
+ {name:"노도 구기자주",category:"주류",group:"약주·인삼주",zh:"枸杞老刀",desc:"용량 확인 필요",price:null,badge:null,img:null},
+ {name:"동북삼보주 향목형",category:"주류",group:"약주·인삼주",zh:"东北三宝酒 香木型",desc:"용량 확인 필요",price:null,badge:null,img:null},
+ {name:"동북삼보주 송이버섯형",category:"주류",group:"약주·인삼주",zh:"东北三宝酒 松茸型",desc:"42% · 용량 확인 필요",price:null,badge:null,img:null}
+);
 const search=document.getElementById("search"),filter=document.getElementById("categoryFilter"),catalog=document.getElementById("catalog"),count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
 categories.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;filter.append(o);});
