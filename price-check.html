@@ -22,7 +22,7 @@
 </div>
 <script>
 (function(){
-const source=Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[];
+const excluded=/냉동|냉장|아이스크림|음료수/;const source=(Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[]).filter(p=>!excluded.test(p.category||""));
 const search=document.getElementById("search"), filter=document.getElementById("categoryFilter"), catalog=document.getElementById("catalog"), count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
 categories.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;filter.append(o);});
