@@ -15,7 +15,7 @@
 <body>
 <div class="wrap">
 <header><a class="brand" href="index.html">월드마트</a><a href="index.html">기존 상품 페이지</a></header>
-<section class="hero"><h1>손님 상품 가격표</h1><p>상품을 검색하거나 아래 목록에서 사진으로 찾아보세요. 사진 촬영 없이 확인할 수 있어요.</p><div class="note">현재 등록된 판매가격이 없어 가격은 ‘가격 미정’으로 표시됩니다. 가격이 정해진 상품부터 순서대로 반영할게요.</div></section>
+<section class="hero"><h1>손님 상품 가격표</h1><p>상품을 검색하거나 아래 목록에서 사진으로 찾아보세요. 사진 촬영 없이 확인할 수 있어요.</p><div class="note">가격이 등록된 상품은 판매가를 표시합니다. 가격 확인이 필요한 상품은 ‘가격 미정’으로 표시됩니다.</div></section>
 <section class="toolbar" aria-label="상품 찾기"><div class="controls"><input id="search" type="search" placeholder="상품명·중국어로 검색" autocomplete="off"><select id="categoryFilter" aria-label="분류 선택"><option value="">모든 분류</option></select><button id="expandAll" type="button">모두 펼치기</button><button id="collapseAll" type="button">모두 접기</button></div><div class="count" id="count" aria-live="polite"></div></section>
 <main id="catalog"><div class="empty">상품 목록을 불러오는 중…</div></main>
 <footer>월드마트 중국식품 · 원평동</footer>
@@ -25,11 +25,14 @@
 const all=Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[];
 const wanted=["설원 백주 4.5L","설원 인삼송이주","혁명소주 42% 5L","고려촌 백주","노조양 38% 5L","산후 고량원장 38% 5L","귀주 장향주 53% 5L","홍보 레드와인","뚱리주 (언배술) 42% 4.5L","산후 구기자주 38% 5L","북특 고량원장 60% 5.3L","산후 북경 이과두주 4.5L","우란산 이과두주 4.9L"];
 const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
- if(p.name==="설원 백주 4.5L")return [{...p,name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",opts:[]},{...p,name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",opts:[]}];
- if(p.name==="고려촌 백주")return [{...p,name:"고량촌 백주 4.5L · 42%",zh:"高粱村酒",desc:"42% · 4.5L",opts:[]}];
+ if(p.name==="설원 백주 4.5L")return [{...p,name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",price:26000,opts:[]},{...p,name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",price:26000,opts:[]}];
+ if(p.name==="고려촌 백주")return [{...p,name:"고려촌 백주 4.5L · 42%",zh:"高粱村酒",desc:"42% · 4.5L",price:20000,opts:[]},{...p,name:"고려촌 백주 5L · 38%",zh:"高丽村酒",desc:"38% · 5L",price:20000,opts:[]}];
  if(p.name==="홍보 레드와인")return [{...p,name:"홍보 레드와인 5L · 12%",desc:"12% · 5L",opts:[]}];
  if(p.name==="산후 북경 이과두주 4.5L")return [{...p,name:"산후 북경 이과두주 4.5L · 56%",desc:"56% · 4.5L",opts:[]}];
- if(p.name==="우란산 이과두주 4.9L")return [{...p,name:"우란산 이과두주 4.9L · 45%",desc:"45% · 4.9L",opts:[]}];
+ if(p.name==="우란산 이과두주 4.9L")return [{...p,name:"우란산 이과두주 5L · 45%",desc:"45% · 5L",price:33000,opts:[]},{...p,name:"우란산 이과두주 5L · 56%",desc:"56% · 5L",price:34000,opts:[]}];
+ if(p.name==="노조양 38% 5L")return [{...p,price:18500,opts:[]}];
+ if(p.name==="설원 인삼송이주")return [{...p,name:"설원 인삼송이주 4.5L",desc:"4.5L",price:25000,opts:[]}];
+ if(p.name==="혁명소주 42% 5L")return [{...p,name:"혁명소주 4.5L",desc:"42% · 4.5L",price:17000,opts:[]}];
  return [{...p,opts:[]}];
 });
 source.push(
