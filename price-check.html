@@ -27,6 +27,7 @@ const wanted=["설원 백주 4.5L","설원 인삼송이주","혁명소주 42% 5L
 const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
  if(p.name==="설원 백주 4.5L")return [{...p,name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",opts:[]},{...p,name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",opts:[]}];
  if(p.name==="고려촌 백주")return [{...p,name:"고량촌 백주 4.5L · 42%",zh:"高粱村酒",desc:"42% · 4.5L",opts:[]}];
+ if(p.name==="홍보 레드와인")return [{...p,name:"홍보 레드와인 5L · 12%",desc:"12% · 5L",opts:[]}];
  if(p.name==="산후 북경 이과두주 4.5L")return [{...p,name:"산후 북경 이과두주 4.5L · 56%",desc:"56% · 4.5L",opts:[]}];
  if(p.name==="우란산 이과두주 4.9L")return [{...p,name:"우란산 이과두주 4.9L · 45%",desc:"45% · 4.9L",opts:[]}];
  return [{...p,opts:[]}];
