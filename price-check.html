@@ -22,7 +22,7 @@
 </div>
 <script>
 (function(){
-const excluded=/냉동|냉장|아이스크림|음료수|샴푸|洗发|洗髮|shampoo/i;const source=(Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[]).filter(p=>!excluded.test(p.category||""));
+const source=[];
 const search=document.getElementById("search"), filter=document.getElementById("categoryFilter"), catalog=document.getElementById("catalog"), count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
 categories.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;filter.append(o);});
@@ -71,7 +71,7 @@ function render(){
 search.addEventListener("input",render);filter.addEventListener("change",render);
 document.getElementById("expandAll").addEventListener("click",()=>catalog.querySelectorAll("details").forEach(d=>d.open=true));
 document.getElementById("collapseAll").addEventListener("click",()=>catalog.querySelectorAll("details").forEach(d=>d.open=false));
-if(!source.length){catalog.innerHTML='<div class="empty">상품 목록을 불러오지 못했습니다. 잠시 후 다시 열어주세요.</div>';count.textContent="";}else render();
+if(!source.length){document.querySelector(".toolbar").hidden=true;catalog.innerHTML='<div class="hero empty">상품을 준비 중입니다. 등록할 상품을 보내주시면 여기에 올릴게요.</div>';count.textContent="";}else render();
 })();
 </script>
 </body>
