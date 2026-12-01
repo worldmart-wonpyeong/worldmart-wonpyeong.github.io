@@ -47,8 +47,8 @@ source.push(
  {name:"동북삼보주 송이버섯형",category:"주류",group:"약주·인삼주",zh:"东北三宝酒 松茸型",desc:"42% · 용량 확인 필요",price:null,badge:null,img:null}
 );
 const photoSlots={"해표 식용유 1.8L":0,"백설 콩기름 1.8L":1,"백설 옥수수유 1.8L":2,"백설 올리브유 900ml":4,"설원 백주 4.5L":-1,"산초(화초) 30g":12,"고수씨 50g":13,"OK식품 고수분말 (코리앤더) 30g":14,"산초(마초) 30g":15,"월계수잎 20g":16,"팔각향 30g":17};
-const oilPrices={"해표 식용유 1.8L":6000,"백설 콩기름 1.8L":6000,"백설 옥수수유 1.8L":10400,"백설 올리브유 900ml":20900};for(let i=0;i<source.length;i++){const p=source[i],slot=photoSlots[p.name];source[i]={...p,price:oilPrices[p.name]??p.price,...(slot==null||slot<0?{}:{img:"img/customer-new-products-v2.jpg",gw:900,gh:880,sp:[(slot%5)*180,Math.floor(slot/5)*220,180,220]})};}
-const photo=(p,slot)=>({...p,img:"img/customer-new-products-v2.jpg",gw:900,gh:880,sp:[(slot%5)*180,Math.floor(slot/5)*220,180,220]});
+const oilPrices={"해표 식용유 1.8L":6000,"백설 콩기름 1.8L":6000,"백설 옥수수유 1.8L":10400,"백설 올리브유 900ml":20900};for(let i=0;i<source.length;i++){const p=source[i],slot=photoSlots[p.name];source[i]={...p,price:oilPrices[p.name]??p.price,...(slot==null||slot<0?{}:{img:"img/customer-new-products-v4.jpg",gw:600,gh:900,sp:[(slot%5)*120,Math.floor(slot/5)*150,120,150]})};}
+const photo=(p,slot)=>({...p,img:"img/customer-new-products-v4.jpg",gw:600,gh:900,sp:[(slot%5)*120,Math.floor(slot/5)*150,120,150]});
 source.push(
  photo({name:"백설 콩기름 500ml",category:"한국 식품",group:"식용유·참기름",zh:"CJ白雪 大豆油",desc:"500ml",price:2900,badge:null},3),
  photo({name:"큐민씨드 50g",category:"조미료·소스·양념",group:"향신료",zh:"孜然籽",desc:null,price:null,badge:null},5),
@@ -58,6 +58,17 @@ source.push(
  photo({name:"젠스 더블액팅 베이킹파우더",category:"조미료·소스·양념",group:"베이킹 재료",zh:"双效泡打粉",desc:"중량 확인 필요",price:null,badge:null},9),
  photo({name:"양꼬치양념 (빨강·파랑 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串料 · 新味",desc:null,price:null,badge:null},10),
  photo({name:"마라센 조미료",category:"조미료·소스·양념",group:"조미료",zh:"麻辣鲜",desc:null,price:null,badge:null},11),
+);
+source.push(
+
+ photo({name:"백후추 50g",category:"조미료·소스·양념",group:"향신료",zh:"白胡椒",desc:"50g",price:null,badge:null},18),
+ photo({name:"Angel 인스턴트 드라이이스트 13g",category:"베이킹 재료",group:"이스트·베이킹",zh:"安琪 高活性干酵母",desc:"13g",price:null,badge:null},19),
+ photo({name:"계피분 50g",category:"조미료·소스·양념",group:"향신료",zh:"肉桂粉",desc:"50g",price:null,badge:null},20),
+ photo({name:"허씨 동북농가장 90g",category:"조미료·소스·양념",group:"장류",zh:"许氏 东北农家酱",desc:"90g",price:null,badge:null},21),
+ photo({name:"문거 자연발효 장류 90g",category:"조미료·소스·양념",group:"장류",zh:"文哥 自然发酵",desc:"90g",price:null,badge:null},22),
+ photo({name:"전야천 동북농가대장 400g",category:"조미료·소스·양념",group:"장류",zh:"田野泉 东北农家大酱",desc:"400g",price:null,badge:null},23),
+ photo({name:"시나몬스틱 40g",category:"조미료·소스·양념",group:"향신료",zh:"肉桂棒",desc:"40g",price:null,badge:null},24),
+ photo({name:"라오팡자 조미료 40g",category:"조미료·소스·양념",group:"조미료",zh:"老庞家 调味料",desc:"40g",price:null,badge:null},25)
 );
 const search=document.getElementById("search"),filter=document.getElementById("categoryFilter"),catalog=document.getElementById("catalog"),count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
