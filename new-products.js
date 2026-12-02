@@ -10,18 +10,23 @@ const addedProducts = {
   ],
   mmfood: [
     { g:"과자", name:"원샬 더블 프라이드 빈", zh:"One Shal 双炸豆", price:null, img:"img/new-26652.jpg" },
+    { g:"절임 찻잎(라펫)", name:"포우훙 절임 찻잎 달콤한맛", zh:"Pho Htaung 甜味腌茶叶", price:null, img:"img/new-26645.jpg" },
+    { g:"절임 찻잎(라펫)", name:"포우훙 절임 찻잎 매운맛", zh:"Pho Htaung 辣味腌茶叶", price:null, img:"img/new-26646.jpg" },
   ],
   snack: [
     { name:"밀크 쫀득 아몬드 300g", zh:"牛奶嚼劲杏仁 300g", price:null, img:"img/new-26658.jpg" },
+    { name:"왕왕 센베이 105g", zh:"旺旺仙贝 105g", price:null, img:"img/new-26644.jpg" },
   ],
   seeds: [
     { name:"라오제커우 해바라기씨 235g", zh:"老街口 香瓜子 235g", price:null, img:"img/new-26659.jpg" },
     { name:"라오제커우 해바라기씨 원향 235g", zh:"老街口 原味瓜子 235g", price:null, img:"img/new-26660.jpg" },
   ],
 };
+
 for (const [categoryId, items] of Object.entries(addedProducts)) {
   const category = CATEGORIES.find(item => item.id === categoryId);
   if (category) category.items.push(...items);
 }
 renderChips();
 render();
+
