@@ -198,6 +198,7 @@ html[lang="zh-Hans"] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans
 .countries .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .cnote{margin:18px 0 0;padding:10px 14px;border:1.5px solid var(--red);border-radius:10px;color:var(--red);font-weight:700;text-align:center}
 </style>
+<link rel="stylesheet" href="cart.css">
 </head>
 <body>
 
@@ -1702,6 +1703,7 @@ document.getElementById("copyKakao").addEventListener("click", ()=>{ navigator.c
 applyStatic(); orderContacts(); renderCountries(); renderChips(); render(); updateStatus(); setInterval(updateStatus,60000); setInterval(()=>{renderCountries();renderChips();render();},60000);
 </script>
 <script src="new-products.js"></script>
+<script src="cart.js"></script>
 <!-- 네이버 애널리틱스 (방문자 통계) -->
 <script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
