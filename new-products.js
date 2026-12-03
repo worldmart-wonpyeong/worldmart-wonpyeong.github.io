@@ -23,6 +23,12 @@ const addedProducts = {
   ],
 };
 
+const newArrivals = CATEGORIES.find(item => item.id === "newcn");
+if (newArrivals) {
+  const addedAt = "2026-12-03T00:00:00+09:00";
+  newArrivals.items.push(...Object.values(addedProducts).flat().map(item => ({ ...item, addedAt })));
+}
+
 for (const [categoryId, items] of Object.entries(addedProducts)) {
   const category = CATEGORIES.find(item => item.id === categoryId);
   if (category) category.items.push(...items);
