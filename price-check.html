@@ -52,25 +52,25 @@ const photo=(p,slot)=>({...p,img:"img/customer-new-products-v5.jpg",gw:600,gh:90
 source.push(
  photo({name:"백설 콩기름 500ml",category:"한국 식품",group:"식용유·참기름",zh:"CJ白雪 大豆油",desc:"500ml",price:2900,badge:null},3),
  photo({name:"큐민씨드 50g",category:"조미료·소스·양념",group:"향신료",zh:"孜然籽",desc:null,price:null,badge:null},5),
- photo({name:"양꼬치양념 (노란 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串料",desc:null,price:null,badge:null},6),
- photo({name:"양고기 꼬치 매운양념 (파란 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串 辣味",desc:null,price:null,badge:null},7),
- photo({name:"S&P 청겨자 튜브",category:"조미료·소스·양념",group:"향신료·소스",zh:"青芥辣",desc:"중량 확인 필요",price:null,badge:null},8),
+ photo({name:"양꼬치양념 (노란 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串料",desc:null,price:1500,badge:null},6),
+ photo({name:"양고기 꼬치 매운양념 (파란 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串 辣味",desc:null,price:1800,badge:null},7),
+ photo({name:"와사비",category:"조미료·소스·양념",group:"향신료·소스",zh:"青芥辣",desc:"튜브",price:1500,badge:null},8),
  photo({name:"젠스 더블액팅 베이킹파우더",category:"조미료·소스·양념",group:"베이킹 재료",zh:"双效泡打粉",desc:"중량 확인 필요",price:null,badge:null},9),
- photo({name:"양꼬치양념 (빨강·파랑 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串料 · 新味",desc:null,price:null,badge:null},10),
- photo({name:"마라센 조미료",category:"조미료·소스·양념",group:"조미료",zh:"麻辣鲜",desc:null,price:null,badge:null},11),
+ photo({name:"양꼬치양념 (빨강·파랑 포장)",category:"조미료·소스·양념",group:"양꼬치 양념",zh:"羊肉串料 · 新味",desc:null,price:1000,badge:null},10),
+ photo({name:"마라센 조미료",category:"조미료·소스·양념",group:"조미료",zh:"麻辣鲜",desc:null,price:1500,badge:null},11),
 );
 source.push(
 
- photo({name:"백후추 50g",category:"조미료·소스·양념",group:"향신료",zh:"白胡椒",desc:"50g",price:null,badge:null},18),
+ photo({name:"백후추 50g",category:"조미료·소스·양념",group:"향신료",zh:"白胡椒",desc:"50g",price:500,badge:null},18),
  photo({name:"Angel 인스턴트 드라이이스트 13g",category:"베이킹 재료",group:"이스트·베이킹",zh:"安琪 高活性干酵母",desc:"13g",price:null,badge:null},19),
  photo({name:"계피분 50g",category:"조미료·소스·양념",group:"향신료",zh:"肉桂粉",desc:"50g",price:null,badge:null},20),
- photo({name:"허씨 동북농가장 90g",category:"조미료·소스·양념",group:"장류",zh:"许氏 东北农家酱",desc:"90g",price:null,badge:null},21),
- photo({name:"문거 자연발효 장류 90g",category:"조미료·소스·양념",group:"장류",zh:"文哥 自然发酵",desc:"90g",price:null,badge:null},22),
- photo({name:"전야천 동북농가대장 400g",category:"조미료·소스·양념",group:"장류",zh:"田野泉 东北农家大酱",desc:"400g",price:null,badge:null},23),
- photo({name:"시나몬스틱 40g",category:"조미료·소스·양념",group:"향신료",zh:"肉桂棒",desc:"40g",price:null,badge:null},24),
- photo({name:"라오팡자 조미료 40g",category:"조미료·소스·양념",group:"조미료",zh:"老庞家 调味料",desc:"40g",price:null,badge:null},25)
+ photo({name:"허씨된장",category:"조미료·소스·양념",group:"장류",zh:"许氏 东北农家酱",desc:"90g",price:1000,badge:null},21),
+ photo({name:"문건 장류",category:"조미료·소스·양념",group:"장류",zh:"文哥 自然发酵",desc:"90g",price:1000,badge:null},22),
+ photo({name:"전야천 된장",category:"조미료·소스·양념",group:"장류",zh:"田野泉 东北农家大酱",desc:"400g",price:1000,badge:null},23),
+ photo({name:"시나몬스틱 40g",category:"조미료·소스·양념",group:"향신료",zh:"肉桂棒",desc:"40g",price:2000,badge:null},24),
+ photo({name:"라오팡자 조미료 40g",category:"조미료·소스·양념",group:"조미료",zh:"老庞家 调味料",desc:"40g",price:1500,badge:null},25)
 );
-source.push(photo({name:"OK식품 큐민분말 30g",category:"조미료·소스·양념",group:"향신료",zh:"孜然粉",desc:"30g",price:null,badge:null},26));
+source.push(photo({name:"즈란분말",category:"조미료·소스·양념",group:"향신료",zh:"孜然粉",desc:"30g",price:1500,badge:null},26));
 const search=document.getElementById("search"),filter=document.getElementById("categoryFilter"),catalog=document.getElementById("catalog"),count=document.getElementById("count");
 const categories=[...new Set(source.map(p=>p.category||"기타"))];
 categories.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;filter.append(o);});
