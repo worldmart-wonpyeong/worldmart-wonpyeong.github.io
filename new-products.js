@@ -5,6 +5,11 @@ const addedProducts = {
     { name:"플랜트 베이스드 멀티액션 치약 200g", zh:"植物基 多效牙膏 200g", price:null, img:"img/new-26655.jpg" },
   ],
   khsauce: [
+    { g:"양념", name:"런런후이 사천식 마라 조미료 1kg", zh:"人人惠 四川馆麻辣佐料 1kg", price:null, img:"img/new-27098.jpg" },
+    { g:"절임 반찬", name:"지샹쥐 마라 삼사 채소절임", zh:"吉香居 麻辣三丝", price:null, img:"img/new-27096.jpg" },
+    { g:"소스", name:"지샹쥐 하반장 밥반찬 소스 240g", zh:"吉香居 下饭酱 240g", desc:"240g", price:null, img:"img/new-27097.jpg" },
+    { g:"소스", name:"티파로스 피시소스 700ml", zh:"Tiparos Fish Sauce 700ml", desc:"700ml", price:null, img:"img/new-27102.jpg" },
+    { g:"소스", name:"친수 삼태자 간장 500ml", zh:"Chin-Su Tam Thái Tử Nước Tương 500ml", desc:"500ml", price:null, img:"img/new-27104.jpg" },
     { g:"소스", name:"캄푸드 스위트 칠리소스", zh:"Camfood 甜辣酱", price:null, img:"img/new-26656.jpg" },
     { g:"소스", name:"캄푸드 스위트 소이빈 페이스트", zh:"Camfood 甜黄豆酱", desc:"300g", price:null, img:"img/new-26657.jpg" },
   ],
@@ -22,17 +27,14 @@ const addedProducts = {
     { name:"라오제커우 해바라기씨 원향 235g", zh:"老街口 原味瓜子 235g", price:null, img:"img/new-26660.jpg" },
   ],
 };
-
 const newArrivals = CATEGORIES.find(item => item.id === "newcn");
 if (newArrivals) {
-  const addedAt = "2026-12-03T00:00:00+09:00";
+  const addedAt = "2026-12-07T00:00:00+09:00";
   newArrivals.items.push(...Object.values(addedProducts).flat().map(item => ({ ...item, addedAt })));
 }
-
 for (const [categoryId, items] of Object.entries(addedProducts)) {
   const category = CATEGORIES.find(item => item.id === categoryId);
   if (category) category.items.push(...items);
 }
 renderChips();
 render();
-
