@@ -21,6 +21,11 @@ const addedProducts = {
   snack: [
     { name:"밀크 쫀득 아몬드 300g", zh:"牛奶嚼劲杏仁 300g", price:null, img:"img/new-26658.jpg" },
     { name:"왕왕 센베이 105g", zh:"旺旺仙贝 105g", price:null, img:"img/new-26644.jpg" },
+    { name:"루이 치킨레그 미니빵 260g", zh:"鲁艺 鸡腿小面包 豆沙味 260g", price:null, img:"img/new-27197.jpg" },
+    { name:"석마소진 구운 면근 매운맛·바비큐맛 100g", zh:"石磨小灶 烤面筋 香辣味+烧烤味 100g", price:null, img:"img/new-27198.jpg" },
+    { name:"샤오자오 산라펀 마라당면 컵 143g", zh:"小脚酸辣粉 麻辣粉 143g", price:null, img:"img/new-27199.jpg" },
+    { name:"루이 참깨 강미조", zh:"鲁艺 芝麻江米条", price:null, img:"img/new-27200.jpg" },
+    { name:"스타 고구마 간식 500g", zh:"星派 家薯 原薯风味 500g", price:null, img:"img/new-27201.jpg" },
   ],
   seeds: [
     { name:"라오제커우 해바라기씨 235g", zh:"老街口 香瓜子 235g", price:null, img:"img/new-26659.jpg" },
