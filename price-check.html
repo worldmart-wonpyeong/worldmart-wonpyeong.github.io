@@ -27,7 +27,7 @@
 const all=Array.isArray(window.WM_PRODUCTS)?window.WM_PRODUCTS:[];
 const wanted=["설원 백주 4.5L","설원 인삼송이주","혁명소주 42% 5L","고려촌 백주","노조양 38% 5L","산후 고량원장 38% 5L","귀주 장향주 53% 5L","홍보 레드와인","뚱리주 (언배술) 42% 4.5L","산후 구기자주 38% 5L","북특 고량원장 60% 5.3L","산후 북경 이과두주 4.5L","우란산 이과두주 4.9L","산초(화초) 30g","고수씨 50g","OK식품 고수분말 (코리앤더) 30g","산초(마초) 30g","월계수잎 20g","팔각향 30g","해표 식용유 1.8L","백설 콩기름 1.8L","백설 옥수수유 1.8L","백설 올리브유 900ml"];
 const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
- if(p.name==="설원 백주 4.5L")return [{...p,img:"img/customer-liquor-brand-snowfield42.jpg",name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",price:26000,opts:[]},{...p,name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",price:26000,opts:[]}];
+ if(p.name==="설원 백주 4.5L")return [{...p,img:"img/customer-liquor-brand-snowfield.jpg",name:"설원 백주 4.5L · 42%",desc:"42% · 4.5L",price:26000,opts:[]},{...p,img:"img/customer-liquor-brand-snowfield.jpg",name:"설원 백주 4.5L · 38%",desc:"38% · 4.5L",price:26000,opts:[]}];
  if(p.name==="고려촌 백주")return [{...p,img:"img/customer-liquor-brand-gaolicunjiu42.jpg",name:"고려촌 백주 4.5L · 42%",zh:"高粱村酒",desc:"42% · 4.5L",price:20000,opts:[]},{...p,img:"img/customer-liquor-brand-gaolicunjiu38.jpg",name:"고려촌 백주 5L · 38%",zh:"高丽村酒",desc:"38% · 5L",price:20000,opts:[]}];
  if(p.name==="홍보 레드와인")return [{...p,img:"img/customer-liquor-brand-red-wine.jpg",name:"홍보 레드와인 5L · 12%",desc:"12% · 5L",price:24000,opts:[]}];
  if(p.name==="산후 북경 이과두주 4.5L")return [{...p,img:"img/customer-liquor-brand-beijing.jpg",name:"산후 북경 이과두주 4.5L · 56%",desc:"56% · 4.5L",price:14500,opts:[]}];
