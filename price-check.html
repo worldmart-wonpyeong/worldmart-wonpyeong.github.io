@@ -39,6 +39,7 @@ const source=all.filter(p=>wanted.includes(p.name)).flatMap(p=>{
  if(p.name==="혁명소주 42% 5L")return [{...p,img:"img/customer-liquor-brand-revolution.jpg",name:"혁명소주 5L",desc:"42% · 5L",price:17000,opts:[]}];
  if(p.name==="산후 고량원장 38% 5L")return [{...p,price:14500,opts:[]}];
  if(p.name==="산후 구기자주 38% 5L")return [{...p,price:19000,opts:[]}];
+ if(p.name==="귀주 장향주 53% 5L")return [{...p,price:33000,opts:[]}];
  return [{...p,opts:[]}];
 });
 source.push(
