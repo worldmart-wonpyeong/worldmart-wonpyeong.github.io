@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="월드마트 중국식품 원평동 - 중국식품과 동남아 식품을 주로 파는 매장. 중국·연변 식품, 냉동 만두, 훠궈 재료, 월병, 수입 쌀. 영업시간 평일 09:30-22:00, 주말 09:00-22:00. 위챗 worldmart_hwan">
+<meta name="description" content="월드마트 중국식품 원평동 - 중국식품과 동남아 식품을 주로 파는 매장. 중국·연변 식품, 냉동 만두, 훠궈 재료, 월병, 수입 쌀. 영업시간 월·화·목 09:30-22:00, 수·금 09:30-21:30, 토 09:00-22:00, 일 09:00-21:30. 위챗 worldmart_hwan">
 <title>월드마트 중국식품</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,6 +205,8 @@ html[lang="zh-Hans"] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans
 <div class="wrap">
   <header class="store">
     <div class="notice">
+      <p style="font-size:1.15em">매주 수·금·일요일은 오후 9시 30분까지 영업합니다.</p>
+      <a href="hours.html" style="display:inline-block;margin:5px 0;color:inherit;font-size:14px">영업시간 안내문 인쇄</a>
       <p>상품 사진을 누르면 맛·종류별로 더 많은 상품을 볼 수 있어요.</p>
 
       <p>매장과 홈페이지의 내용이 상이할 수 있으니 고려해 주시기 바랍니다.</p>
@@ -222,8 +224,10 @@ html[lang="zh-Hans"] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans
         <span class="label">영업시간</span>
         <span id="status" class="status open">영업 중</span>
         <dl class="hours">
-          <dt>평일</dt><dd>09:30 – 22:00</dd>
-          <dt>주말</dt><dd>09:00 – 22:00</dd>
+          <dt>월·화·목</dt><dd>09:30 – 22:00</dd>
+          <dt>수·금</dt><dd>09:30 – 21:30</dd>
+          <dt>토</dt><dd>09:00 – 22:00</dd>
+          <dt>일</dt><dd>09:00 – 21:30</dd>
         </dl>
       </div>
       <div>
@@ -1538,6 +1542,12 @@ const EN = {"포야이 껍질째 튀긴 마늘 100g":"Pho Yai Fried Garlic With 
   "미얀마 바야르쬬 150g": "Myanmar Bayar Kyaw 150g", "화장품": "Beauty & Personal Care", "샴푸": "Shampoo",
   "바세린 로션 400ml (미얀마 라벨)": "Vaseline Body Lotion 400ml (Myanmar Label)", "바세린 글루타-하이야 PDRN 로션": "Vaseline Gluta-Hya PDRN Serum Burst Lotion", "바세린 글루타-하이야 플로리스 브라이트 로션": "Vaseline Gluta-Hya Flawless Bright Serum Burst Lotion", "바세린 글루타-하이야 프로 에이지 리스토어 로션": "Vaseline Gluta-Hya Pro-Age Restore Serum Burst Lotion", "바세린 글루타-하이야 듀이 래디언스 로션": "Vaseline Gluta-Hya Dewy Radiance Serum Burst Lotion"
  , "아메이 레차 미예익 새우젓 400g":"Amay Letya Myeik Shrimp Paste 400g", "아메이 레차 미예익 새우젓 200g":"Amay Letya Myeik Shrimp Paste 200g", "자얀 발효 찻잎":"Zayan Fermented Tea Leaf"  , "마장웨이 지단과자 300g":"Ma Jiang Wei Egg Yolk Mochi Cake 300g"  , "송화피단 378g":"Preserved Duck Eggs 378g", "이홍 설화산사채 360g":"Yihong Snowflake Hawthorn Strips 360g", "라오베이징 이팔장 참깨땅콩소스 420g":"Lao Beijing Erbajiang Sesame Peanut Sauce 420g", "류비쥐 순참깨장 420g":"Liubiju Pure Sesame Paste 420g"  , "오향 차예단 550g (고형량 250g)":"Five-Spice Tea Eggs 550g (250g solid)", "향라 차예단 550g (고형량 250g)":"Spicy Tea Eggs 550g (250g solid)", "메이룽 99 미정(조미료) 1kg":"Mei Long 99% MSG 1kg"  , "건새우 150g":"Dried Shrimp 150g", "신까다 연변 누룽지 (분홍 포장)":"Xin Gada Yanbian Guoba Rice Cracker (Pink Pack)", "신까다 연변 누룽지 (초록 포장)":"Xin Gada Yanbian Guoba Rice Cracker (Green Pack)", "신까다 연변 누룽지 (주황 포장)":"Xin Gada Yanbian Guoba Rice Cracker (Orange Pack)", "동북 흑목이버섯":"Northeastern Black Wood Ear Mushrooms" };
+Object.assign(DICT.zh,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"每周三、周五、周日营业至晚上9点30分。","월·화·목":"周一、二、四","수·금":"周三、五","토":"周六","일":"周日"});
+Object.assign(DICT.en,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"We close at 9:30 pm on Wednesdays, Fridays and Sundays.","월·화·목":"Mon, Tue, Thu","수·금":"Wed, Fri","토":"Sat","일":"Sun"});
+Object.assign(DICT.vi,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"Thứ Tư, thứ Sáu và Chủ nhật đóng cửa lúc 21:30.","월·화·목":"T2, T3, T5","수·금":"T4, T6","토":"T7","일":"CN"});
+Object.assign(DICT.th,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"วันพุธ ศุกร์ และอาทิตย์ ปิดเวลา 21:30 น.","월·화·목":"จ. อ. พฤ.","수·금":"พ. ศ.","토":"ส.","일":"อา."});
+Object.assign(DICT.km,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"ថ្ងៃពុធ សុក្រ និងអាទិត្យ បិទម៉ោង 21:30។","월·화·목":"ចន្ទ អង្គារ ព្រហស្បតិ៍","수·금":"ពុធ សុក្រ","토":"សៅរ៍","일":"អាទិត្យ"});
+Object.assign(DICT.my,{"매주 수·금·일요일은 오후 9시 30분까지 영업합니다.":"ဗုဒ္ဓဟူး၊ သောကြာနှင့် တနင်္ဂနွေနေ့များတွင် ည ၉:၃၀ ပိတ်ပါသည်။","월·화·목":"တနင်္လာ၊ အင်္ဂါ၊ ကြာသပတေး","수·금":"ဗုဒ္ဓဟူး၊ သောကြာ","토":"စနေ","일":"တနင်္ဂနွေ"});
 const tr = s => (L!=="ko" && s!=null && DICT[L] && DICT[L][s]!=null) ? DICT[L][s] : (L!=="ko" && L!=="zh" && s!=null && EN[s]!=null) ? EN[s] : s;
 const nm = it => L==="ko" ? it.name : L==="zh" ? (it.zh||it.name) : (L==="vi" && it.vi) ? it.vi : (L==="th" && it.th) ? it.th : (EN[it.name]||it.name);
 function applyStatic(){
@@ -1651,7 +1661,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeG(); })
 function updateStatus(){
   const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
   const d = now.getDay(), m = now.getHours()*60+now.getMinutes();
-  const openAt = (d===0||d===6) ? 9*60 : 9*60+30, closeAt = 22*60;
+  const openAt = (d===0||d===6) ? 9*60 : 9*60+30, closeAt = [0,3,5].includes(d) ? 21*60+30 : 22*60;
   const el = document.getElementById("status");
   const isOpen = m>=openAt && m<closeAt;
   el.className = "status " + (isOpen?"open":"closed");
