@@ -42,8 +42,6 @@ html.covered body:after{content:"원평동 월드마트 · 매장 전용";positi
      document.body.replaceChildren();
      location.replace('about:blank');return;
    }
-   const label=document.getElementById('left');
-   if(label)label.textContent='남은 시간 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
  }
  function resume(){tick();if(!done&&!document.hidden)document.documentElement.classList.remove('covered')}
  document.addEventListener('visibilitychange',()=>document.hidden?cover():resume());
@@ -59,8 +57,8 @@ html.covered body:after{content:"원평동 월드마트 · 매장 전용";positi
 })();
 </script>
 <div class="wrap">
-<header><strong class="brand">원평동 월드마트</strong><strong id="left">남은 시간 10:00</strong></header>
-<section class="hero"><h1>손님 상품 가격표</h1><p>상품을 검색하거나 아래 목록에서 사진으로 찾아보세요. 사진 촬영 없이 확인할 수 있어요.</p><div class="note">매장용 가격표입니다. 10분 후 자동으로 닫힙니다. 화면 캡처와 녹화는 삼가 주세요.</div></section>
+<header><strong class="brand">원평동 월드마트</strong></header>
+<section class="hero"><h1>손님 상품 가격표</h1><p>상품을 검색하거나 아래 목록에서 사진으로 찾아보세요. 사진 촬영 없이 확인할 수 있어요.</p></section>
 <section class="toolbar" aria-label="상품 찾기"><div class="controls"><input id="search" type="search" placeholder="상품명·중국어로 검색" autocomplete="off"><select id="categoryFilter" aria-label="분류 선택"><option value="">모든 분류</option></select><button id="expandAll" type="button">모두 펼치기</button><button id="collapseAll" type="button">모두 접기</button></div><div class="count" id="count" aria-live="polite"></div></section>
 <main id="catalog"><div class="empty">상품 목록을 불러오는 중…</div></main>
 
